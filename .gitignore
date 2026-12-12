@@ -1,0 +1,9 @@
+# local runtime state
+journal.sqlite3*
+tracker.log*
+running.pid
+stop.request
+__pycache__/
+# research data (re-download with research/fetch.py)
+research/minutes.npy
+research/shots/

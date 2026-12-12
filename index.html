@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five · BTC/USDT</title><link rel="stylesheet" href="/app.css"><script defer src="/app.js"></script></head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg viewBox="0 0 36 36" fill="none"><path d="M5 11 16 5l14 7-13 7-12-6m0 7 12 6 13-7M5 27l12 6 13-7" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"/></svg>Five</div>
+<nav><button class="active" data-page="overview">Live call</button><button data-page="journal">Results</button><button id="guide">Method</button></nav>
+<div class="status"><span id="feed"><i></i>Connecting</span><time id="clock"></time></div></div></header>
+<main class="wrap"><div id="warning" hidden></div>
+<section id="overview">
+<div class="titleline"><div class="pair"><div class="coin">₿</div><h1>BTC<span> / </span>USDT</h1><span class="exchange">Binance Spot</span></div><span class="paper"><svg viewBox="0 0 24 24"><path d="M3 6h16a2 2 0 0 1 2 2v11H5a2 2 0 0 1-2-2V6Zm0 0 13-3v3m5 5h-6v4h6"/></svg>Paper trading</span></div>
+<article class="hero" id="hero">
+<div class="face"><div class="decision"><div id="window">Loading window…</div>
+<div id="direction" aria-live="polite"><svg viewBox="0 0 64 64"><path d="M10 54 54 10M14 10h40v40"/></svg><strong id="call">—</strong></div>
+<div class="note" id="lock"></div></div>
+<div class="timer"><svg viewBox="0 0 226 226" aria-hidden="true"><circle class="ticks" cx="113" cy="113" r="107" pathLength="120" stroke-dasharray=".28 1.72"/><circle class="ring" cx="113" cy="113" r="96"/><circle id="arc" cx="113" cy="113" r="96" pathLength="300" stroke-dasharray="300 300"/></svg>
+<div><b id="count">--:--</b><small id="countLabel">Time left</small></div></div></div>
+<div class="prices"><div><small>Starting price · USD</small><b id="entry">—</b></div><div class="trace"><svg id="spark" viewBox="0 0 260 48" preserveAspectRatio="none" aria-label="Recent BTC trend"></svg></div><div><small>Current price · USD</small><b id="price">—</b></div></div>
+</article>
+<div class="quick"><div><span>Accuracy</span><b id="quickAcc">—</b></div><div><span>Correct calls</span><b id="quickHits">0 / 0</b></div><div><span>Paper P&amp;L</span><b id="quickPL">0.00</b></div><button id="showall">Results ↗</button></div>
+</section>
+<section id="journal" hidden><div class="flex journalHead"><h1>Trading results</h1><div class="tools"><a href="/history.csv" id="export"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export CSV</a></div></div>
+<div id="analysis">
+<div class="stats">
+<article><div>Prediction accuracy<button class="info" title="How accuracy is scored" aria-label="How accuracy is scored">?</button></div><strong id="accuracy">—</strong><small id="hits">No closed calls yet</small></article>
+<article><div>Paper balance</div><strong id="balance">10,000.00</strong><small id="start">USDT · realized balance</small></article>
+<article><div>Net P&amp;L</div><strong id="profit">0.00</strong><small id="costs">Win +stake · loss −stake</small></article>
+<article><div>Profitable trades</div><strong id="winrate">—</strong><small id="wins">No settled trades yet</small></article>
+</div>
+<div class="stats">
+<article><div>Gross P&amp;L</div><strong id="gross">—</strong><small>USDT · no fees</small></article>
+<article><div>Always predict up</div><strong id="upAcc">—</strong><small>Same settled windows</small></article>
+<article><div>Follow momentum</div><strong id="momentum">—</strong><small>Last 5 available minutes</small></article>
+<article><div>95% accuracy interval</div><strong id="ci">—</strong><small>Wilson estimate · excludes ties</small></article>
+</div><div class="flex filters"><div class="seg" id="filters"><button class="active" data-filter="all">All calls</button><button data-filter="right">Correct</button><button data-filter="wrong">Incorrect</button><button data-filter="active">Unsettled</button><button data-filter="skipped">Skipped</button></div><span id="coverage"></span></div></div>
+<article class="table"><div class="scroll"><table><thead><tr><th>Window · IST</th><th>Call</th><th>Model score</th><th>Open</th><th>Close</th><th>Outcome</th><th>Net P&amp;L</th></tr></thead><tbody id="history"></tbody></table></div><div id="empty" hidden>Waiting for the first locked prediction.</div></article>
+<div class="flex paging" id="paging" hidden><button id="prev">← Previous</button><span id="pages"></span><button id="next">Next →</button></div>
+</section>
+<footer><span>Binance public data · BTC/USDT · Times in IST</span><span>Simulation only · No real orders</span></footer>
+</main>
+<dialog id="method"><div class="flex"><h2>How Five works</h2><button id="close" aria-label="Close">×</button></div>
+<h3>One call per five-minute candle</h3><p>Five locks a direction 3–55 seconds before the next Binance window. It uses only completed minutes and leaves out the minute just before the open. Each call is saved locally. Missed windows stay empty, and existing calls settle from Binance after a restart.</p>
+<h3>Model score</h3><p>Logistic v2 fits a regularized logistic regression on the last 30 days of Binance BTC/USDT 5-minute windows, refitted before every call. It only bets when its score is at least 52% for one side; otherwise the window is skipped. It uses returns, taker volume, range and price position. A score near 50% is a weak signal. Scores have not been independently calibrated. This is a separate model from the GitHub experiment.</p>
+<h3>Accuracy and baselines</h3><p>Each window is judged on BTC/USD: the middle of the Coinbase, Kraken and Gemini prices at the window open and close, which tracks the starting price Phantom shows within a few dollars. Up wins if the close is at least the starting price; otherwise Down wins. The model itself still learns from Binance BTC/USDT candles. Ties are excluded from directional accuracy and included in trading results. The results page compares the model with always calling up and following the last five available minutes. The 95% interval assumes independent observations, which markets may violate.</p>
+<h3>Paper trading</h3><p>Starting balance: 10,000 USDT. Each call is a binary bet of 1,000 USDT on the candle direction. A correct call pays back double the stake (+1,000 USDT). A wrong call pays nothing (−1,000 USDT). A flat candle refunds the stake (0). No fees are applied.</p>
+<h3>Local history</h3><p>The tracker runs while your PC is awake and the server is running. The journal shows up to 300 recent calls. Export CSV includes every call. In the CSV, 1 means up, −1 means down, 0 means flat, and prob is the model's up score. Timestamps are UTC.</p>
+</dialog></body></html>
