@@ -59,4 +59,13 @@ class TrackerTests(unittest.TestCase):
         self.assertEqual(r["skip_summary"],{"total":1,"lean_right":1})
         self.assertEqual(r["summary"]["total"],0)
         self.assertIn("300",r["skipped"])
+    def test_breakdown_per_model_version(self):
+        bars=[(t,100,101,98,99,10,5) for t in range(300,900,60)]
+        app.lock(self.c,300,.3,400,-1,260)
+        app.lock(self.c,600,.8,400,1,560)
+        self.c.execute("UPDATE calls SET version='old' WHERE start=300")
+        app.settle(self.c,bars,910,False)
+        v=app.report(self.c)["by_version"]
+        self.assertEqual([(x["version"],x["bets"],x["correct"],x["net"]) for x in v],
+                         [("old",1,1,1000),(app.VERSION,1,0,-1000)])
 if __name__=='__main__':unittest.main()

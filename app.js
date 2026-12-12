@@ -34,6 +34,13 @@ function journal(){
  const all=[...bets,...skips].sort((a,b)=>b.start-a.start);
  const rows=all.filter(r=>r.start<=marketTime()&&(filter==='all'||(filter==='skipped'?r.skip:!r.skip&&(filter==='active'?r.actual===null:filter==='right'?r.side===r.actual:r.actual===-r.side))));
  const pages=Math.max(1,Math.ceil(rows.length/12));page=Math.max(0,Math.min(page,pages-1));
+ const vs=data.by_version||[];$('versions').hidden=vs.length<2;$('versions').replaceChildren();
+ for(const v of vs){
+  const a=document.createElement('article'),t=document.createElement('div'),b=document.createElement('strong'),m=document.createElement('small');
+  t.textContent=v.version+' · since '+date(v.first);b.textContent=pct(v.correct,v.bets);
+  m.textContent=v.correct+' of '+v.bets+' right · '+signed(v.net)+' USDT';m.className=v.net>0?'green':v.net<0?'red':'';
+  a.append(t,b,m);$('versions').append(a);
+ }
  const ks=data.skip_summary||{total:0,lean_right:0};
  text('coverage',rows.length+' shown · '+s.total+' bets settled · '+ks.total+' skipped'+(ks.total?' (lean would have won '+ks.lean_right+' of '+ks.total+')':''));
  $('paging').hidden=pages===1;text('pages',(page+1)+' / '+pages);$('prev').disabled=!page;$('next').disabled=page>=pages-1;
