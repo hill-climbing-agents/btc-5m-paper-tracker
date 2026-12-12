@@ -20,6 +20,13 @@ Stop Tracker.cmd       # asks the server to stop
 python -B -m unittest test_tracker
 ```
 
+On macOS or Linux, skip the `.cmd` files (`launcher.py` uses a Windows-only flag):
+
+```
+python3 -B server.py          # then open http://127.0.0.1:8766/
+touch stop.request            # stops the server at its next loop
+```
+
 Runtime state (`journal.sqlite3`, `tracker.log`, `running.pid`) stays local and is git-ignored.
 
 ## Research scripts (`research/`)
