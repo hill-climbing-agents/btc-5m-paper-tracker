@@ -24,7 +24,7 @@ Runtime state (`journal.sqlite3`, `tracker.log`, `running.pid`) stays local and 
 
 ## Research scripts (`research/`)
 
-Need `numpy` and `scikit-learn`.
+Need `numpy` and `scikit-learn`: `pip install -r research/requirements.txt`.
 
 - `fetch.py [days]`: downloads BTC/USDT 1-minute candles from Binance public data into `minutes.npy`.
 - `backtest.py`: walk-forward backtest of candidate models with the binary payout. Days 0–30 are warm-up, 30–75 development, 75–90 holdout.
