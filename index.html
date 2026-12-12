@@ -32,7 +32,7 @@
 <article><div>Always predict up</div><strong id="upAcc">—</strong><small>Same settled windows</small></article>
 <article><div>Follow momentum</div><strong id="momentum">—</strong><small>Last 5 available minutes</small></article>
 <article><div>95% accuracy interval</div><strong id="ci">—</strong><small>Wilson estimate · excludes ties</small></article>
-</div><div class="flex filters"><div class="seg" id="filters"><button class="active" data-filter="all">All calls</button><button data-filter="right">Correct</button><button data-filter="wrong">Incorrect</button><button data-filter="active">Unsettled</button><button data-filter="skipped">Skipped</button></div><span id="coverage"></span></div></div>
+</div><div class="stats" id="versions" hidden></div><div class="flex filters"><div class="seg" id="filters"><button class="active" data-filter="all">All calls</button><button data-filter="right">Correct</button><button data-filter="wrong">Incorrect</button><button data-filter="active">Unsettled</button><button data-filter="skipped">Skipped</button></div><span id="coverage"></span></div></div>
 <article class="table"><div class="scroll"><table><thead><tr><th>Window · IST</th><th>Call</th><th>Model score</th><th>Open</th><th>Close</th><th>Outcome</th><th>Net P&amp;L</th></tr></thead><tbody id="history"></tbody></table></div><div id="empty" hidden>Waiting for the first locked prediction.</div></article>
 <div class="flex paging" id="paging" hidden><button id="prev">← Previous</button><span id="pages"></span><button id="next">Next →</button></div>
 </section>

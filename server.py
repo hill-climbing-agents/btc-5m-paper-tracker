@@ -289,10 +289,12 @@ def report(c):
         coalesce(sum(net),0) net,coalesce(sum(gross),0) gross,coalesce(sum(costs),0) costs,
         coalesce(sum(net>0),0) wins FROM calls WHERE actual IS NOT NULL""").fetchone())
     latest=[dict(x) for x in c.execute("SELECT * FROM calls ORDER BY start DESC LIMIT 300")]
+    by_version=[dict(x) for x in c.execute("""SELECT version, count(*) bets, coalesce(sum(actual=side),0) correct,
+        coalesce(sum(net),0) net, min(start) first FROM calls WHERE actual IS NOT NULL GROUP BY version ORDER BY min(start)""")]
     skips=[dict(x) for x in c.execute("SELECT * FROM skips ORDER BY start DESC LIMIT 300")]
     skip_summary=dict(c.execute("""SELECT count(*) total, coalesce(sum(actual=(CASE WHEN prob>=.5 THEN 1 ELSE -1 END)),0) lean_right
         FROM skips WHERE actual IS NOT NULL""").fetchone())
-    return dict(**state,now=ts,summary=summary,rows=latest,skips=skips,skip_summary=skip_summary,skipped={str(r['start']):r['prob'] for r in skips},skip=SKIP,capital=START,size=SIZE,fee=FEE,slip=SLIP,model=VERSION)
+    return dict(**state,now=ts,summary=summary,by_version=by_version,rows=latest,skips=skips,skip_summary=skip_summary,skipped={str(r['start']):r['prob'] for r in skips},skip=SKIP,capital=START,size=SIZE,fee=FEE,slip=SLIP,model=VERSION)
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self,*a): pass
