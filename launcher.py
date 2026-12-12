@@ -13,7 +13,7 @@ if "stop" in sys.argv:
     if running(): (root/"stop.request").touch()
 else:
     if not running():
-        subprocess.Popen([sys.executable,"-I","-B",str(root/"server.py")],cwd=root,creationflags=subprocess.CREATE_NO_WINDOW)
+        subprocess.Popen([sys.executable,"-I","-B",str(root/"server.py")],cwd=root,creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
         for _ in range(25):
             time.sleep(.25)
             if running(): break
