@@ -50,6 +50,7 @@ Need `numpy` and `scikit-learn`: `pip install -r research/requirements.txt`.
 | Dashboard labels name both price sources | Header and footer still said Binance BTC/USDT after settlement moved to the USD median | Labels checked against `server.py` |
 | `research/compare.py` Bybit fix | The Bybit row printed one character of the timestamp instead of the opening price | Ran live: Bybit 48,491.90 vs Binance 48,490.39 |
 | Tests for the USD settlement price | `usd_price` had no tests | Median, unfinished minute and single-source cases; 9 tests pass |
+| Launcher recognises any tracker version | It only accepted exactly "Logistic v2", so a version bump would break Start/Stop | Compiles; check returns true for v2/v3, false otherwise |
 
 ## Limits
 
