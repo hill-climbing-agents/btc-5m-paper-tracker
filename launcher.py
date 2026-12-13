@@ -6,7 +6,7 @@ def running():
         c=http.client.HTTPConnection("127.0.0.1",8766,timeout=1)
         c.request("GET","/api/state")
         with c.getresponse() as r:
-            return r.status==200 and json.load(r).get("model")=="Logistic v2"
+            return r.status==200 and str(json.load(r).get("model","")).startswith("Logistic")
     except (OSError, ValueError, http.client.HTTPException):
         return False
 if "stop" in sys.argv:
