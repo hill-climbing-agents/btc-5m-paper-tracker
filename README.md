@@ -47,6 +47,9 @@ Need `numpy` and `scikit-learn`: `pip install -r research/requirements.txt`.
 | Skipped windows saved and shown in Results | Skips were lost on restart, and a skip could look like it earned the P&L of the previous bet settling | Unit test that skips carry no P&L; checked on the live dashboard |
 | `launcher.py` works on macOS/Linux | `subprocess.CREATE_NO_WINDOW` only exists on Windows, so the launcher crashed elsewhere | Compiles; Windows behaviour unchanged; not run on macOS/Linux |
 | Per-model breakdown on the Results page | Totals mixed Logistic v1 and v2 calls, so v2 could not be judged on its own | Unit test for the breakdown; checked against the real journal (v1 4/8, v2 11/19) |
+| Dashboard labels name both price sources | Header and footer still said Binance BTC/USDT after settlement moved to the USD median | Labels checked against `server.py` |
+| `research/compare.py` Bybit fix | The Bybit row printed one character of the timestamp instead of the opening price | Ran live: Bybit 48,491.90 vs Binance 48,490.39 |
+| Tests for the USD settlement price | `usd_price` had no tests | Median, unfinished minute and single-source cases; 9 tests pass |
 
 ## Limits
 
