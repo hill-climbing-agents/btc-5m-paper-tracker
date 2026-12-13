@@ -45,6 +45,8 @@ Need `numpy` and `scikit-learn`: `pip install -r research/requirements.txt`.
 | Logistic v2: 30-day history, fully fitted, skip between 48% and 52% | The 5-day, 24-step model barely moved from 50%. In the 90-day backtest the current model hit 50.9–51.6%; v2 hit 53.2% on development and 54.0% on the 15-day holdout (2,360 bets) | Fit matches scikit-learn to 6 decimals on real windows; walk-forward backtest; skip unit test |
 | USD median settlement, unchanged price counts as UP | Binance BTC/USDT ran about $40 above the USD price Phantom uses (46,940.88 vs Phantom's 46,897.59 at one window open; the USD median was 46,900.10) | Live comparison across exchanges; unit tests |
 | Skipped windows saved and shown in Results | Skips were lost on restart, and a skip could look like it earned the P&L of the previous bet settling | Unit test that skips carry no P&L; checked on the live dashboard |
+| `launcher.py` works on macOS/Linux | `subprocess.CREATE_NO_WINDOW` only exists on Windows, so the launcher crashed elsewhere | Compiles; Windows behaviour unchanged; not run on macOS/Linux |
+| Per-model breakdown on the Results page | Totals mixed Logistic v1 and v2 calls, so v2 could not be judged on its own | Unit test for the breakdown; checked against the real journal (v1 4/8, v2 11/19) |
 
 ## Limits
 
