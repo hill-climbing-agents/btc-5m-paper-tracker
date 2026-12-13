@@ -8,7 +8,7 @@
 <div class="status"><span id="feed"><i></i>Connecting</span><time id="clock"></time></div></div></header>
 <main class="wrap"><div id="warning" hidden></div>
 <section id="overview">
-<div class="titleline"><div class="pair"><div class="coin">₿</div><h1>BTC<span> / </span>USDT</h1><span class="exchange">Binance Spot</span></div><span class="paper"><svg viewBox="0 0 24 24"><path d="M3 6h16a2 2 0 0 1 2 2v11H5a2 2 0 0 1-2-2V6Zm0 0 13-3v3m5 5h-6v4h6"/></svg>Paper trading</span></div>
+<div class="titleline"><div class="pair"><div class="coin">₿</div><h1>BTC<span> / </span>USDT</h1><span class="exchange">Settled on BTC/USD</span></div><span class="paper"><svg viewBox="0 0 24 24"><path d="M3 6h16a2 2 0 0 1 2 2v11H5a2 2 0 0 1-2-2V6Zm0 0 13-3v3m5 5h-6v4h6"/></svg>Paper trading</span></div>
 <article class="hero" id="hero">
 <div class="face"><div class="decision"><div id="window">Loading window…</div>
 <div id="direction" aria-live="polite"><svg viewBox="0 0 64 64"><path d="M10 54 54 10M14 10h40v40"/></svg><strong id="call">—</strong></div>
@@ -36,7 +36,7 @@
 <article class="table"><div class="scroll"><table><thead><tr><th>Window · IST</th><th>Call</th><th>Model score</th><th>Open</th><th>Close</th><th>Outcome</th><th>Net P&amp;L</th></tr></thead><tbody id="history"></tbody></table></div><div id="empty" hidden>Waiting for the first locked prediction.</div></article>
 <div class="flex paging" id="paging" hidden><button id="prev">← Previous</button><span id="pages"></span><button id="next">Next →</button></div>
 </section>
-<footer><span>Binance public data · BTC/USDT · Times in IST</span><span>Simulation only · No real orders</span></footer>
+<footer><span>Model: Binance BTC/USDT · Results: BTC/USD median of Coinbase, Kraken, Gemini · Times in IST</span><span>Simulation only · No real orders</span></footer>
 </main>
 <dialog id="method"><div class="flex"><h2>How Five works</h2><button id="close" aria-label="Close">×</button></div>
 <h3>One call per five-minute candle</h3><p>Five locks a direction 3–55 seconds before the next Binance window. It uses only completed minutes and leaves out the minute just before the open. Each call is saved locally. Missed windows stay empty, and existing calls settle from Binance after a restart.</p>
