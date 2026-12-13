@@ -68,4 +68,15 @@ class TrackerTests(unittest.TestCase):
         v=app.report(self.c)["by_version"]
         self.assertEqual([(x["version"],x["bets"],x["correct"],x["net"]) for x in v],
                          [("old",1,1,1000),(app.VERSION,1,0,-1000)])
+    def test_usd_price_is_median_and_needs_two_sources(self):
+        orig=app.usd_candles
+        self.addCleanup(setattr,app,"usd_candles",orig); self.addCleanup(app.usd_cache.clear)
+        app.usd_cache.clear()
+        app.usd_candles=lambda t:{"a":{600:(100.,101.)},"b":{600:(102.,103.)},"c":{600:(110.,99.)}}
+        self.assertEqual(app.usd_price(600,"open",603),102.)
+        self.assertIsNone(app.usd_price(600,"close",650))   # minute not finished yet
+        self.assertEqual(app.usd_price(600,"close",700),101.)
+        app.usd_cache.clear()
+        app.usd_candles=lambda t:{"a":{600:(100.,101.)}}
+        self.assertIsNone(app.usd_price(600,"open",603))    # one source is not enough
 if __name__=='__main__':unittest.main()
